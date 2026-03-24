@@ -5,13 +5,13 @@ import com.studentos.entity.*;
 import com.studentos.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@SuppressWarnings({"unused", "null"})
 public class StudentService {
 
     private final StudentRepository studentRepository;

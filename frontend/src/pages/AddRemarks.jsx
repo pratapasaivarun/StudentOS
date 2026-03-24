@@ -30,7 +30,7 @@ const AddRemarks = () => {
       });
       toast.success('Remark added successfully!');
       setForm({ ...form, content: '', type: 'NEUTRAL' });
-    } catch (err) { toast.error('Failed to add remark'); }
+    } catch (_err) { toast.error('Failed to add remark'); }
     finally { setSubmitting(false); }
   };
 

@@ -1,29 +1,20 @@
-import { createContext, useContext, useState, useEffect } from 'react';
-
-const AuthContext = createContext(null);
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error('useAuth must be used within AuthProvider');
-  return context;
-};
+import { useState } from 'react';
+import { AuthContext } from './AppContext';
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
+  const [user, setUser] = useState(() => {
     const token = localStorage.getItem('token');
     const userData = localStorage.getItem('user');
     if (token && userData) {
       try {
-        setUser(JSON.parse(userData));
+        return JSON.parse(userData);
       } catch {
         localStorage.clear();
       }
     }
-    setLoading(false);
-  }, []);
+    return null;
+  });
+  const loading = false; // No longer loading since we check synchronously
 
   const login = (authResponse) => {
     localStorage.setItem('token', authResponse.token);

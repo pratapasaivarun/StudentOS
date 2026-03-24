@@ -3,7 +3,7 @@ import { studentAPI, exportAPI } from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import { downloadCSV, getScoreColor } from '../utils/helpers';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useContextHooks';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import toast from 'react-hot-toast';
 
@@ -37,7 +37,7 @@ const StudentAttendance = () => {
       const res = await exportAPI.attendance(user.studentId);
       downloadCSV(res.data, 'attendance.csv');
       toast.success('Attendance exported!');
-    } catch (err) {
+    } catch (_err) {
       toast.error('Export failed');
     }
   };

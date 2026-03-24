@@ -11,6 +11,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@SuppressWarnings({"unused", "null"})
 public class GoalService {
 
     private final GoalRepository goalRepository;

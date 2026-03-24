@@ -7,9 +7,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -23,6 +23,9 @@ public class AttendanceService {
 
     @Transactional
     public List<Attendance> markAttendance(AttendanceRequest request, Long facultyUserId) {
+        Objects.requireNonNull(facultyUserId, "facultyUserId must not be null");
+        Objects.requireNonNull(request.getSubjectId(), "subjectId must not be null");
+        
         Subject subject = subjectRepository.findById(request.getSubjectId())
                 .orElseThrow(() -> new RuntimeException("Subject not found"));
         User faculty = userRepository.findById(facultyUserId)
@@ -30,6 +33,7 @@ public class AttendanceService {
 
         List<Attendance> records = new ArrayList<>();
         for (AttendanceRequest.AttendanceEntry entry : request.getEntries()) {
+            Objects.requireNonNull(entry.getStudentId(), "studentId in entry must not be null");
             Student student = studentRepository.findById(entry.getStudentId())
                     .orElseThrow(() -> new RuntimeException("Student not found: " + entry.getStudentId()));
 

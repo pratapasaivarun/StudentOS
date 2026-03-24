@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useContextHooks';
 import { authAPI } from '../services/api';
 import toast from 'react-hot-toast';
+import ThemeToggle from '../components/ThemeToggle';
 
 const Login = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -38,6 +39,11 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
+      {/* Theme Toggle Positioned Top Right */}
+      <div className="fixed top-6 right-6 z-50">
+        <ThemeToggle />
+      </div>
+
       {/* Background effects */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 -left-20 w-72 h-72 bg-indigo-600/20 rounded-full blur-3xl"></div>
@@ -51,8 +57,8 @@ const Login = () => {
           <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-indigo-500/30">
             S
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">StudentOS</h1>
-          <p className="text-indigo-300/60 mt-1">Smart Student Intelligence Platform</p>
+          <h1 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--text-main)' }}>StudentOS</h1>
+          <p className="mt-1" style={{ color: 'var(--text-muted)' }}>Smart Student Intelligence Platform</p>
         </div>
 
         {/* Form Card */}
@@ -75,7 +81,7 @@ const Login = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">Username</label>
+              <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text-muted)' }}>Username</label>
               <input name="username" value={form.username} onChange={handleChange} required
                 className="input-field" placeholder="Enter username" />
             </div>
@@ -83,17 +89,17 @@ const Login = () => {
             {!isLogin && (
               <>
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1.5">Full Name</label>
+                  <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text-muted)' }}>Full Name</label>
                   <input name="fullName" value={form.fullName} onChange={handleChange} required
                     className="input-field" placeholder="Enter full name" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
+                  <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text-muted)' }}>Email</label>
                   <input name="email" type="email" value={form.email} onChange={handleChange} required
                     className="input-field" placeholder="Enter email" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1.5">Role</label>
+                  <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text-muted)' }}>Role</label>
                   <select name="role" value={form.role} onChange={handleChange} className="select-field">
                     <option value="STUDENT">Student</option>
                     <option value="FACULTY">Faculty</option>
@@ -101,25 +107,25 @@ const Login = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1.5">Department</label>
+                  <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text-muted)' }}>Department</label>
                   <input name="department" value={form.department} onChange={handleChange}
                     className="input-field" placeholder="e.g., Computer Science" />
                 </div>
                 {form.role === 'STUDENT' && (
                   <>
                     <div>
-                      <label className="block text-sm font-medium text-slate-300 mb-1.5">Enrollment No</label>
+                      <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text-muted)' }}>Enrollment No</label>
                       <input name="enrollmentNo" value={form.enrollmentNo} onChange={handleChange}
                         className="input-field" placeholder="e.g., CS2024001" />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-sm font-medium text-slate-300 mb-1.5">Semester</label>
+                        <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text-muted)' }}>Semester</label>
                         <input name="semester" type="number" value={form.semester} onChange={handleChange}
                           className="input-field" min="1" max="8" />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-slate-300 mb-1.5">Section</label>
+                        <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text-muted)' }}>Section</label>
                         <input name="section" value={form.section} onChange={handleChange}
                           className="input-field" placeholder="A" />
                       </div>
@@ -130,7 +136,7 @@ const Login = () => {
             )}
 
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">Password</label>
+              <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--text-muted)' }}>Password</label>
               <input name="password" type="password" value={form.password} onChange={handleChange} required
                 className="input-field" placeholder="Enter password" minLength={6} />
             </div>

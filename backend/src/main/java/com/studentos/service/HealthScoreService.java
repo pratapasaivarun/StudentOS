@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -15,7 +16,6 @@ public class HealthScoreService {
 
     private final AttendanceRepository attendanceRepository;
     private final MarkRepository markRepository;
-    private final SubjectRepository subjectRepository;
 
     /**
      * Calculate health score (0-100) based on:
@@ -51,8 +51,12 @@ public class HealthScoreService {
         // Subject-wise scores
         Map<String, Double> subjectScores = new HashMap<>();
         List<Attendance> allAttendance = attendanceRepository.findByStudentId(studentId);
-        Set<Long> subjectIds = new HashSet<>();
-        allAttendance.forEach(a -> subjectIds.add(a.getSubject().getId()));
+        
+        // Use a set to collect unique subject IDs with null safety
+        Set<Long> subjectIds = allAttendance.stream()
+                .filter(a -> a.getSubject() != null)
+                .map(a -> a.getSubject().getId())
+                .collect(Collectors.toSet());
 
         for (Long subjectId : subjectIds) {
             long sPres = attendanceRepository.countPresentByStudentIdAndSubjectId(studentId, subjectId);
@@ -64,8 +68,10 @@ public class HealthScoreService {
 
             double subjectScore = (sAttPct * 0.4 + sMarks * 0.6);
             String subjectName = allAttendance.stream()
-                    .filter(a -> a.getSubject().getId().equals(subjectId))
-                    .findFirst().map(a -> a.getSubject().getName()).orElse("Unknown");
+                    .filter(a -> a.getSubject() != null && a.getSubject().getId().equals(subjectId))
+                    .findFirst()
+                    .map(a -> a.getSubject().getName())
+                    .orElse("Unknown Subject");
             subjectScores.put(subjectName, Math.round(subjectScore * 100.0) / 100.0);
         }
 

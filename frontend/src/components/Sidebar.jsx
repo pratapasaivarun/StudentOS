@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useContextHooks';
+import ThemeToggle from './ThemeToggle';
 import {
   HiOutlineHome, HiOutlineAcademicCap, HiOutlineClipboardList,
   HiOutlineChartBar, HiOutlineLightBulb, HiOutlineClock,
@@ -9,7 +10,7 @@ import {
 } from 'react-icons/hi';
 
 const Sidebar = () => {
-  const { user, logout, isStudent, isFaculty, isAdmin } = useAuth();
+  const { user, logout, isStudent, isFaculty } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -48,7 +49,7 @@ const Sidebar = () => {
   return (
     <aside className="sidebar fixed left-0 top-0 h-screen w-64 flex flex-col z-40">
       {/* Logo */}
-      <div className="p-6 border-b border-indigo-500/10">
+      <div className="p-6 border-b border-indigo-500/10 flex items-center justify-between gap-2">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-500/30">
             S
@@ -58,6 +59,7 @@ const Sidebar = () => {
             <p className="text-xs text-indigo-300/60">Intelligence Platform</p>
           </div>
         </div>
+        <ThemeToggle />
       </div>
 
       {/* Navigation */}

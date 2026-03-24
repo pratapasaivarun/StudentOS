@@ -2,14 +2,13 @@ package com.studentos.controller;
 
 import com.studentos.dto.*;
 import com.studentos.entity.*;
-import com.studentos.repository.StudentRepository;
+import com.studentos.repository.*;
 import com.studentos.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -25,7 +24,7 @@ public class StudentController {
     private final InsightService insightService;
     private final GoalService goalService;
     private final StudentRepository studentRepository;
-    private final com.studentos.repository.ActivityLogRepository activityLogRepository;
+    private final ActivityLogRepository activityLogRepository;
 
     @GetMapping("/profile")
     public ResponseEntity<?> getMyProfile(@AuthenticationPrincipal User user) {

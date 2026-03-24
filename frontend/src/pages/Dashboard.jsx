@@ -45,8 +45,8 @@ const Dashboard = () => {
     <div>
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-white">Welcome back, {user?.fullName} 👋</h1>
-        <p className="text-slate-400 mt-1">Here's what's happening across your institution</p>
+        <h1 className="text-2xl font-bold text-main">Welcome back, {user?.fullName} 👋</h1>
+        <p className="text-muted mt-1">Here's what's happening across your institution</p>
       </div>
 
       {/* Stats Grid */}
@@ -55,9 +55,9 @@ const Dashboard = () => {
           <div key={i} className={`glass-card p-5 relative overflow-hidden`} style={{ animationDelay: `${i * 0.1}s` }}>
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm text-slate-400 mb-1">{stat.label}</p>
-                <p className="text-2xl font-bold text-white">{stat.value}</p>
-                {stat.sub && <p className="text-xs text-slate-500 mt-1">{stat.sub}</p>}
+                <p className="text-sm text-muted mb-1">{stat.label}</p>
+                <p className="text-2xl font-bold text-main">{stat.value}</p>
+                {stat.sub && <p className="text-xs text-muted mt-1">{stat.sub}</p>}
               </div>
               <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center shadow-lg ${stat.glow}`}>
                 <stat.icon className="w-5 h-5 text-white" />
@@ -73,7 +73,7 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Subject Attendance Bar Chart */}
         <div className="glass-card p-6">
-          <h2 className="text-lg font-semibold text-white mb-4">Subject-wise Attendance</h2>
+          <h2 className="text-lg font-semibold text-main mb-4">Subject-wise Attendance</h2>
           {chartData.length > 0 ? (
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={chartData}>
@@ -81,7 +81,7 @@ const Dashboard = () => {
                 <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 12 }} axisLine={{ stroke: 'rgba(99,102,241,0.1)' }} />
                 <YAxis tick={{ fill: '#94a3b8', fontSize: 12 }} axisLine={{ stroke: 'rgba(99,102,241,0.1)' }} domain={[0, 100]} />
                 <Tooltip
-                  contentStyle={{ background: 'rgba(30,27,75,0.95)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: '12px', color: '#e2e8f0' }}
+                  contentStyle={{ background: 'var(--sidebar-bg)', border: '1px solid var(--card-border)', borderRadius: '12px', color: 'var(--text-main)' }}
                   formatter={(v) => [`${v}%`, 'Attendance']}
                 />
                 <Bar dataKey="attendance" fill="url(#barGradient)" radius={[6, 6, 0, 0]} />
@@ -102,7 +102,7 @@ const Dashboard = () => {
 
         {/* Student Distribution Pie Chart */}
         <div className="glass-card p-6">
-          <h2 className="text-lg font-semibold text-white mb-4">Performance Distribution</h2>
+          <h2 className="text-lg font-semibold text-main mb-4">Performance Distribution</h2>
           <div className="flex items-center justify-center" style={{ height: 280 }}>
             {data?.totalStudents > 0 ? (
               <ResponsiveContainer width="100%" height={280}>
@@ -122,7 +122,7 @@ const Dashboard = () => {
                     <Cell fill="#6366f1" />
                     <Cell fill="#ef4444" />
                   </Pie>
-                  <Tooltip contentStyle={{ background: 'rgba(30,27,75,0.95)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: '12px', color: '#e2e8f0' }} />
+                  <Tooltip contentStyle={{ background: 'var(--sidebar-bg)', border: '1px solid var(--card-border)', borderRadius: '12px', color: 'var(--text-main)' }} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (
@@ -134,11 +134,11 @@ const Dashboard = () => {
           <div className="flex gap-6 justify-center mt-2">
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-indigo-500"></div>
-              <span className="text-sm text-slate-400">On Track</span>
+              <span className="text-sm text-muted">On Track</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-red-500"></div>
-              <span className="text-sm text-slate-400">At Risk</span>
+              <span className="text-sm text-muted">At Risk</span>
             </div>
           </div>
         </div>

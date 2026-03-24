@@ -40,7 +40,7 @@ const Goals = () => {
       setEditId(null);
       setForm({ title: '', description: '', targetValue: '', currentValue: '0', unit: '%', deadline: '' });
       fetchGoals();
-    } catch (err) { toast.error('Failed to save goal'); }
+    } catch (_err) { toast.error('Failed to save goal'); }
   };
 
   const handleEdit = (goal) => {
@@ -59,7 +59,7 @@ const Goals = () => {
       toast.success('Goal deleted');
       setDeleteId(null);
       fetchGoals();
-    } catch (err) { toast.error('Failed to delete'); }
+    } catch (_err) { toast.error('Failed to delete'); }
   };
 
   if (loading) return <LoadingSpinner />;

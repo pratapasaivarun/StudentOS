@@ -3,7 +3,7 @@ import { studentAPI, exportAPI } from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import { downloadCSV, getScoreColor, formatDate } from '../utils/helpers';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useContextHooks';
 import toast from 'react-hot-toast';
 
 const StudentMarks = () => {
@@ -36,7 +36,7 @@ const StudentMarks = () => {
       const res = await exportAPI.marks(user.studentId);
       downloadCSV(res.data, 'marks.csv');
       toast.success('Marks exported!');
-    } catch (err) {
+    } catch (_err) {
       toast.error('Export failed');
     }
   };

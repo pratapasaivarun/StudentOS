@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -20,6 +21,9 @@ public class RemarkService {
 
     @Transactional
     public Remark addRemark(RemarkRequest request, Long facultyUserId) {
+        Objects.requireNonNull(request.getStudentId(), "studentId must not be null");
+        Objects.requireNonNull(facultyUserId, "facultyUserId must not be null");
+
         Student student = studentRepository.findById(request.getStudentId())
                 .orElseThrow(() -> new RuntimeException("Student not found"));
         User faculty = userRepository.findById(facultyUserId)

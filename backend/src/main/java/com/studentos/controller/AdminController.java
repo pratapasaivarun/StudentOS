@@ -5,7 +5,6 @@ import com.studentos.entity.Role;
 import com.studentos.entity.User;
 import com.studentos.repository.UserRepository;
 import com.studentos.service.AuthService;
-import com.studentos.service.StudentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +17,6 @@ import java.util.Map;
 public class AdminController {
 
     private final UserRepository userRepository;
-    private final StudentService studentService;
     private final AuthService authService;
 
     @GetMapping("/users")

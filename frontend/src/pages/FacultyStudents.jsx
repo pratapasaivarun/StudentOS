@@ -57,7 +57,7 @@ const FacultyStudents = () => {
       const res = await exportAPI.students();
       downloadCSV(res.data, 'students.csv');
       toast.success('Students exported!');
-    } catch (err) { toast.error('Export failed'); }
+    } catch (_err) { toast.error('Export failed'); }
   };
 
   const totalPages = Math.ceil(filtered.length / perPage);
@@ -108,7 +108,7 @@ const FacultyStudents = () => {
                 </tr>
               </thead>
               <tbody>
-                {pageData.map((s, i) => (
+                {pageData.map((s, _i) => (
                   <tr key={s.id}>
                     <td className="text-white font-medium">
                       <div className="flex items-center gap-3">

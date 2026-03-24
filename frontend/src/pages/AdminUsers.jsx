@@ -39,7 +39,7 @@ const AdminUsers = () => {
       toast.success('User deleted');
       setDeleteId(null);
       fetchUsers();
-    } catch (err) { toast.error('Failed to delete'); }
+    } catch (_err) { toast.error('Failed to delete'); }
   };
 
   if (loading) return <LoadingSpinner />;

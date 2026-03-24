@@ -11,6 +11,7 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
+@SuppressWarnings({"unused", "null"})
 public class InsightService {
 
     private final AttendanceRepository attendanceRepository;

@@ -7,17 +7,16 @@ import com.studentos.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@SuppressWarnings({"unused", "null"})
 public class DashboardService {
 
     private final StudentRepository studentRepository;
     private final AttendanceRepository attendanceRepository;
-    private final MarkRepository markRepository;
-    private final ActivityLogRepository activityLogRepository;
     private final SubjectRepository subjectRepository;
     private final HealthScoreService healthScoreService;
 
