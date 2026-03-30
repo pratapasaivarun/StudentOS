@@ -25,8 +25,8 @@ public class HealthScoreService {
      */
     public HealthScoreDTO calculateHealthScore(Long studentId) {
         // 1. Attendance Score
-        long present = attendanceRepository.countPresentByStudentId(studentId);
-        long total = attendanceRepository.countTotalByStudentId(studentId);
+        long present = attendanceRepository.countByStudentIdAndStatus(studentId, Attendance.AttendanceStatus.PRESENT);
+        long total = attendanceRepository.countByStudentId(studentId);
         double attendancePct = total > 0 ? (double) present / total * 100 : 50; // default 50 if no data
         double attendanceScore = Math.min(attendancePct, 100);
 
@@ -59,8 +59,8 @@ public class HealthScoreService {
                 .collect(Collectors.toSet());
 
         for (Long subjectId : subjectIds) {
-            long sPres = attendanceRepository.countPresentByStudentIdAndSubjectId(studentId, subjectId);
-            long sTotal = attendanceRepository.countTotalByStudentIdAndSubjectId(studentId, subjectId);
+            long sPres = attendanceRepository.countByStudentIdAndSubjectIdAndStatus(studentId, subjectId, Attendance.AttendanceStatus.PRESENT);
+            long sTotal = attendanceRepository.countByStudentIdAndSubjectId(studentId, subjectId);
             double sAttPct = sTotal > 0 ? (double) sPres / sTotal * 100 : 50;
 
             Double sMarkPct = markRepository.getAveragePercentageByStudentIdAndSubjectId(studentId, subjectId);
@@ -91,12 +91,12 @@ public class HealthScoreService {
         LocalDate now = LocalDate.now();
         LocalDate twoWeeksAgo = now.minusWeeks(2);
 
-        long recentPresent = attendanceRepository.countPresentByStudentIdAndDateBetween(studentId, twoWeeksAgo, now);
-        long recentTotal = attendanceRepository.countTotalByStudentIdAndDateBetween(studentId, twoWeeksAgo, now);
+        long recentPresent = attendanceRepository.countByStudentIdAndStatusAndDateBetween(studentId, Attendance.AttendanceStatus.PRESENT, twoWeeksAgo, now);
+        long recentTotal = attendanceRepository.countByStudentIdAndDateBetween(studentId, twoWeeksAgo, now);
         double recentPct = recentTotal > 0 ? (double) recentPresent / recentTotal * 100 : 50;
 
-        long overallPresent = attendanceRepository.countPresentByStudentId(studentId);
-        long overallTotal = attendanceRepository.countTotalByStudentId(studentId);
+        long overallPresent = attendanceRepository.countByStudentIdAndStatus(studentId, Attendance.AttendanceStatus.PRESENT);
+        long overallTotal = attendanceRepository.countByStudentId(studentId);
         double overallPct = overallTotal > 0 ? (double) overallPresent / overallTotal * 100 : 50;
 
         // If recent is better or equal to overall, consistency is high

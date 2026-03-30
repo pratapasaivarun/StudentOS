@@ -22,7 +22,7 @@ public class ExportController {
     private final MarkRepository markRepository;
 
     @GetMapping("/students")
-    public ResponseEntity<byte[]> exportStudents() {
+    public ResponseEntity<byte[]> exportStudents() throws java.io.IOException {
         List<Student> students = studentRepository.findAll();
         StringWriter sw = new StringWriter();
         try (CSVWriter writer = new CSVWriter(sw)) {
@@ -46,7 +46,7 @@ public class ExportController {
     }
 
     @GetMapping("/attendance/{studentId}")
-    public ResponseEntity<byte[]> exportAttendance(@PathVariable Long studentId) {
+    public ResponseEntity<byte[]> exportAttendance(@PathVariable Long studentId) throws java.io.IOException {
         List<Attendance> records = attendanceRepository.findByStudentId(studentId);
         StringWriter sw = new StringWriter();
         try (CSVWriter writer = new CSVWriter(sw)) {
@@ -66,7 +66,7 @@ public class ExportController {
     }
 
     @GetMapping("/marks/{studentId}")
-    public ResponseEntity<byte[]> exportMarks(@PathVariable Long studentId) {
+    public ResponseEntity<byte[]> exportMarks(@PathVariable Long studentId) throws java.io.IOException {
         List<Mark> marks = markRepository.findByStudentId(studentId);
         StringWriter sw = new StringWriter();
         try (CSVWriter writer = new CSVWriter(sw)) {

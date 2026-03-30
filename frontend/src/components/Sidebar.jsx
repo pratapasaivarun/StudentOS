@@ -47,19 +47,18 @@ const Sidebar = () => {
   const links = isStudent ? studentLinks : isFaculty ? facultyLinks : adminLinks;
 
   return (
-    <aside className="sidebar fixed left-0 top-0 h-screen w-64 flex flex-col z-40">
+    <aside className="sidebar fixed left-6 top-6 bottom-6 w-64 hidden lg:flex flex-col z-40 rounded-3xl overflow-hidden shadow-2xl border border-white/5">
       {/* Logo */}
-      <div className="p-6 border-b border-indigo-500/10 flex items-center justify-between gap-2">
+      <div className="p-8 pb-6 flex items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-500/30">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-700 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/30 ring-2 ring-indigo-500/20">
             S
           </div>
           <div>
-            <h1 className="text-lg font-bold text-white tracking-tight">StudentOS</h1>
-            <p className="text-xs text-indigo-300/60">Intelligence Platform</p>
+            <h1 className="text-xl font-bold text-white tracking-tight leading-tight">StudentOS</h1>
+            <p className="text-[10px] text-indigo-300/40 uppercase font-bold tracking-widest">Intelligence Platform</p>
           </div>
         </div>
-        <ThemeToggle />
       </div>
 
       {/* Navigation */}
@@ -79,20 +78,25 @@ const Sidebar = () => {
       </nav>
 
       {/* User info & Logout */}
-      <div className="p-4 border-t border-indigo-500/10">
-        <div className="flex items-center gap-3 mb-3 px-2">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-sm font-semibold">
-            {user?.fullName?.charAt(0) || 'U'}
+      <div className="p-6 mt-auto border-t border-white/5 space-y-4">
+        <div className="glass-card p-4 bg-white/5 border-white/10">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-lg">
+              {user?.fullName?.charAt(0) || 'U'}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-black text-white truncate uppercase tracking-tighter">{user?.fullName}</p>
+              <p className="text-[10px] text-indigo-400 font-bold uppercase tracking-widest">{user?.role}</p>
+            </div>
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-white truncate">{user?.fullName}</p>
-            <p className="text-xs text-indigo-300/60">{user?.role}</p>
+          
+          <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-between">
+            <ThemeToggle />
+            <button onClick={handleLogout} className="p-2 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white transition-all">
+              <HiOutlineLogout className="w-5 h-5" />
+            </button>
           </div>
         </div>
-        <button onClick={handleLogout} className="sidebar-link w-full text-red-400 hover:bg-red-500/10 hover:text-red-300">
-          <HiOutlineLogout className="w-5 h-5" />
-          <span>Logout</span>
-        </button>
       </div>
     </aside>
   );

@@ -23,8 +23,8 @@ public class InsightService {
         List<InsightDTO> insights = new ArrayList<>();
 
         // --- Attendance Insights ---
-        long totalAtt = attendanceRepository.countTotalByStudentId(studentId);
-        long presentAtt = attendanceRepository.countPresentByStudentId(studentId);
+        long totalAtt = attendanceRepository.countByStudentId(studentId);
+        long presentAtt = attendanceRepository.countByStudentIdAndStatus(studentId, Attendance.AttendanceStatus.PRESENT);
         double attPct = totalAtt > 0 ? (double) presentAtt / totalAtt * 100 : -1;
 
         if (attPct >= 0) {
@@ -57,8 +57,8 @@ public class InsightService {
             // Weekly attendance check
             LocalDate now = LocalDate.now();
             LocalDate weekAgo = now.minusWeeks(1);
-            long weekTotal = attendanceRepository.countTotalByStudentIdAndDateBetween(studentId, weekAgo, now);
-            long weekPresent = attendanceRepository.countPresentByStudentIdAndDateBetween(studentId, weekAgo, now);
+            long weekTotal = attendanceRepository.countByStudentIdAndDateBetween(studentId, weekAgo, now);
+            long weekPresent = attendanceRepository.countByStudentIdAndStatusAndDateBetween(studentId, Attendance.AttendanceStatus.PRESENT, weekAgo, now);
             if (weekTotal > 0) {
                 double weekPct = (double) weekPresent / weekTotal * 100;
                 if (weekPct < attPct - 10) {

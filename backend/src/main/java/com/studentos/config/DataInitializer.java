@@ -7,8 +7,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
-
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
@@ -63,6 +61,7 @@ public class DataInitializer implements CommandLineRunner {
             createSubject("CS101", "Data Structures", 4, "Computer Science", 40);
             createSubject("CS102", "Algorithms", 4, "Computer Science", 45);
             createSubject("CS103", "Database Systems", 4, "Computer Science", 38);
+            createSubject("CS104", "Mathematics", 4, "Computer Science", 42);
             
             System.out.println("✅ Initial data seeded successfully!");
         }

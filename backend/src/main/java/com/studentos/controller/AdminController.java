@@ -2,7 +2,6 @@ package com.studentos.controller;
 
 import com.studentos.dto.RegisterRequest;
 import com.studentos.entity.Role;
-import com.studentos.entity.User;
 import com.studentos.repository.UserRepository;
 import com.studentos.service.AuthService;
 import lombok.RequiredArgsConstructor;
@@ -10,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -52,7 +52,7 @@ public class AdminController {
 
     @DeleteMapping("/users/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
-        userRepository.deleteById(id);
+        userRepository.deleteById(Objects.requireNonNull(id));
         return ResponseEntity.ok(Map.of("message", "User deleted"));
     }
 }

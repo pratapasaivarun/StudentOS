@@ -49,9 +49,20 @@ public class StudentService {
                 .collect(Collectors.toList());
     }
 
+    public Map<String, Object> generateInsights(Long studentId) {
+        long total = attendanceRepository.countByStudentId(studentId);
+        long present = attendanceRepository.countByStudentIdAndStatus(studentId, Attendance.AttendanceStatus.PRESENT);
+        double attendancePct = total > 0 ? (double) present / total * 100 : 0;
+
+        Double avgMarks = markRepository.getAveragePercentageByStudentId(studentId);
+        if (avgMarks == null) avgMarks = 0.0;
+        
+        return null;
+    }
+
     private StudentProfileDTO toProfileDTO(Student student) {
-        long present = attendanceRepository.countPresentByStudentId(student.getId());
-        long total = attendanceRepository.countTotalByStudentId(student.getId());
+        long present = attendanceRepository.countByStudentIdAndStatus(student.getId(), Attendance.AttendanceStatus.PRESENT);
+        long total = attendanceRepository.countByStudentId(student.getId());
         double attendancePct = total > 0 ? (double) present / total * 100 : 0;
 
         Double avgMarks = markRepository.getAveragePercentageByStudentId(student.getId());

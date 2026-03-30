@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/subjects")
@@ -23,7 +24,7 @@ public class SubjectController {
     @PostMapping
     public ResponseEntity<?> create(@RequestBody Subject subject) {
         try {
-            return ResponseEntity.ok(subjectRepository.save(subject));
+            return ResponseEntity.ok(subjectRepository.save(Objects.requireNonNull(subject)));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }

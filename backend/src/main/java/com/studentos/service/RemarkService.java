@@ -12,6 +12,7 @@ import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
+@SuppressWarnings({"unused", "null"})
 public class RemarkService {
 
     private final RemarkRepository remarkRepository;
@@ -24,7 +25,8 @@ public class RemarkService {
         Objects.requireNonNull(request.getStudentId(), "studentId must not be null");
         Objects.requireNonNull(facultyUserId, "facultyUserId must not be null");
 
-        Student student = studentRepository.findById(request.getStudentId())
+        Long requestedStudentId = Objects.requireNonNull(request.getStudentId(), "studentId must not be null");
+        Student student = studentRepository.findById(requestedStudentId)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
         User faculty = userRepository.findById(facultyUserId)
                 .orElseThrow(() -> new RuntimeException("Faculty not found"));
@@ -38,11 +40,11 @@ public class RemarkService {
 
         remark = remarkRepository.save(remark);
 
-        activityLogRepository.save(ActivityLog.builder()
+        activityLogRepository.save(Objects.requireNonNull(ActivityLog.builder()
                 .student(student)
                 .type("REMARK")
                 .description("New " + remark.getType().toLowerCase() + " remark: " + request.getContent())
-                .build());
+                .build()));
 
         return remark;
     }

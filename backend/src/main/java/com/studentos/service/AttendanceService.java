@@ -13,6 +13,7 @@ import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
+@SuppressWarnings({"unused", "null"})
 public class AttendanceService {
 
     private final AttendanceRepository attendanceRepository;
@@ -24,40 +25,47 @@ public class AttendanceService {
     @Transactional
     public List<Attendance> markAttendance(AttendanceRequest request, Long facultyUserId) {
         Objects.requireNonNull(facultyUserId, "facultyUserId must not be null");
-        Objects.requireNonNull(request.getSubjectId(), "subjectId must not be null");
-        
-        Subject subject = subjectRepository.findById(request.getSubjectId())
+        Long requestedSubjectId = Objects.requireNonNull(request.getSubjectId(), "subjectId must not be null");
+        Subject subject = subjectRepository.findById(requestedSubjectId)
                 .orElseThrow(() -> new RuntimeException("Subject not found"));
         User faculty = userRepository.findById(facultyUserId)
                 .orElseThrow(() -> new RuntimeException("Faculty not found"));
 
         List<Attendance> records = new ArrayList<>();
         for (AttendanceRequest.AttendanceEntry entry : request.getEntries()) {
-            Objects.requireNonNull(entry.getStudentId(), "studentId in entry must not be null");
-            Student student = studentRepository.findById(entry.getStudentId())
-                    .orElseThrow(() -> new RuntimeException("Student not found: " + entry.getStudentId()));
+            Long studentId = Objects.requireNonNull(entry.getStudentId(), "studentId in entry must not be null");
+            Student student = studentRepository.findById(studentId)
+                    .orElseThrow(() -> new RuntimeException("Student not found: " + studentId));
 
-            // Check for duplicate
-            if (attendanceRepository.existsByStudentIdAndSubjectIdAndDate(
-                    entry.getStudentId(), request.getSubjectId(), request.getDate())) {
-                continue; // Skip duplicate
+            Optional<Attendance> existing = attendanceRepository.findByStudentIdAndSubjectIdAndDate(
+                    studentId, requestedSubjectId, request.getDate());
+            
+            Attendance attendance;
+            if (existing.isPresent()) {
+                attendance = existing.get();
+                attendance.setStatus(Attendance.AttendanceStatus.valueOf(entry.getStatus().toUpperCase()));
+                attendance.setMarkedBy(faculty);
+            } else {
+                attendance = Attendance.builder()
+                        .student(student)
+                        .subject(subject)
+                        .date(request.getDate())
+                        .status(Attendance.AttendanceStatus.valueOf(entry.getStatus().toUpperCase()))
+                        .markedBy(faculty)
+                        .build();
+            }
+            Attendance savedAttendance = attendanceRepository.save(attendance);
+            if (savedAttendance != null) {
+                records.add(savedAttendance);
             }
 
-            Attendance attendance = Attendance.builder()
-                    .student(student)
-                    .subject(subject)
-                    .date(request.getDate())
-                    .status(Attendance.AttendanceStatus.valueOf(entry.getStatus().toUpperCase()))
-                    .markedBy(faculty)
-                    .build();
-            records.add(attendanceRepository.save(attendance));
-
             // Log activity
-            activityLogRepository.save(ActivityLog.builder()
+            ActivityLog log = ActivityLog.builder()
                     .student(student)
                     .type("ATTENDANCE")
                     .description("Attendance marked as " + entry.getStatus() + " for " + subject.getName())
-                    .build());
+                    .build();
+            activityLogRepository.save(log);
         }
         return records;
     }
@@ -71,8 +79,8 @@ public class AttendanceService {
     }
 
     public Map<String, Object> getAttendanceStats(Long studentId) {
-        long present = attendanceRepository.countPresentByStudentId(studentId);
-        long total = attendanceRepository.countTotalByStudentId(studentId);
+        long present = attendanceRepository.countByStudentIdAndStatus(studentId, Attendance.AttendanceStatus.PRESENT);
+        long total = attendanceRepository.countByStudentId(studentId);
         double percentage = total > 0 ? (double) present / total * 100 : 0;
 
         Map<String, Object> stats = new HashMap<>();

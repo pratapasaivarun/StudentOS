@@ -32,8 +32,8 @@ public class DashboardService {
         long atRiskCount = 0;
 
         for (Student student : allStudents) {
-            long present = attendanceRepository.countPresentByStudentId(student.getId());
-            long total = attendanceRepository.countTotalByStudentId(student.getId());
+            long present = attendanceRepository.countByStudentIdAndStatus(student.getId(), Attendance.AttendanceStatus.PRESENT);
+            long total = attendanceRepository.countByStudentId(student.getId());
             if (total > 0) {
                 double pct = (double) present / total * 100;
                 totalAttPct += pct;
@@ -64,8 +64,8 @@ public class DashboardService {
         for (Subject subject : subjects) {
             long subPresent = 0, subTotal = 0;
             for (Student student : allStudents) {
-                subPresent += attendanceRepository.countPresentByStudentIdAndSubjectId(student.getId(), subject.getId());
-                subTotal += attendanceRepository.countTotalByStudentIdAndSubjectId(student.getId(), subject.getId());
+                subPresent += attendanceRepository.countByStudentIdAndSubjectIdAndStatus(student.getId(), subject.getId(), Attendance.AttendanceStatus.PRESENT);
+                subTotal += attendanceRepository.countByStudentIdAndSubjectId(student.getId(), subject.getId());
             }
             if (subTotal > 0) {
                 subjectAttendance.add(DashboardDTO.SubjectAttendanceDTO.builder()
